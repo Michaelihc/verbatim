@@ -23,6 +23,10 @@ syllabus topic and is tagged when it's printed on the data and formulae list.
 - **Jump straight in.** The home page is the chapter list: pick a subject, a pack and a chapter,
   then *Train*. Filter by AS or A2, switch between a list and a grid, start a random mix of the
   pack, or search for any term ("tesla", "flux", "stack") and start there.
+- **Most asked first.** *Most asked*, above the chapter list, trains a definitions pack (or just its
+  AS or A2 half) in order of how many exam papers since 2022 each answer cites, then older papers,
+  and shows the count on each card. Answers you have already typed that day go to the end, so
+  starting again carries on down the list. Packs without repeated exam citations don't show it.
 - **Two sections.** *Learn* is the chapter list, for typing answers until you know them.
   *Typing* gathers the skill tools (key course, weak spots drill, speed test and speed checks),
   each labelled by the goal it serves and showing where you stand, plus the typing settings.
