@@ -2565,6 +2565,16 @@
           "sources": [
             {
               "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "May/June 2025",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/42",
               "session": "October/November 2017",
               "question": "3(a)(i)"
             },
@@ -2582,6 +2592,42 @@
               "paper": "9702/42",
               "session": "May/June 2014",
               "question": "7(a)"
+            }
+          ]
+        },
+        {
+          "id": "uniform-circular-motion",
+          "term": "Uniform circular motion",
+          "prompt": "With reference to velocity and acceleration, describe uniform circular motion.",
+          "answer": "The velocity and acceleration both have constant magnitude, and the acceleration is always perpendicular to the velocity.",
+          "marks": [
+            [
+              "velocity and acceleration both have constant magnitude"
+            ],
+            [
+              "acceleration is always perpendicular to the velocity"
+            ]
+          ],
+          "alt": [
+            "acceleration is always directed towards the centre of the circle",
+            "velocity is always tangential to the circle"
+          ],
+          "notes": "'Constant speed' with no reference to the magnitude of velocity is not enough (s26/42).",
+          "sources": [
+            {
+              "paper": "9702/42",
+              "session": "May/June 2026",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2025",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2021",
+              "question": "1(a)"
             }
           ]
         },
@@ -2661,6 +2707,26 @@
           "sources": [
             {
               "paper": "9702/42",
+              "session": "May/June 2026",
+              "question": "2(a)(i)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2025",
+              "question": "3(a)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2024",
+              "question": "2(a)"
+            },
+            {
+              "paper": "9702/42",
               "session": "May/June 2017",
               "question": "1(a)"
             },
@@ -2698,7 +2764,10 @@
           "answer": "A line of force in a gravitational field shows the direction of the force on a small test mass.",
           "marks": [
             [
-              "direction of the force on a small test mass"
+              "direction of the force"
+            ],
+            [
+              "on a small test mass"
             ]
           ],
           "alt": [
@@ -2706,6 +2775,16 @@
             "path in which a (small test) mass will move"
           ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "May/June 2025",
+              "question": "2(a)(i)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2023",
+              "question": "1(a)(i)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2018",
@@ -2736,6 +2815,31 @@
           ],
           "notes": "Must have work done per unit mass and the idea of moving a mass from infinity.",
           "sources": [
+            {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2023",
+              "question": "2(a)(i)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "February/March 2023",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "May/June 2022",
+              "question": "1(a)(i)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2017",
@@ -2785,6 +2889,16 @@
           "notes": "Must refer to point masses.",
           "sources": [
             {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2025",
+              "question": "2(a)"
+            },
+            {
               "paper": "9702/42",
               "session": "October/November 2017",
               "question": "1(a)"
@@ -2817,6 +2931,25 @@
           ]
         },
         {
+          "id": "geostationary-orbit-meaning",
+          "term": "Geostationary orbit (meaning)",
+          "prompt": "State what is meant by a geostationary orbit.",
+          "answer": "A geostationary orbit is an orbit in which the satellite remains above the same point on the Earth's surface.",
+          "marks": [
+            [
+              "remains above the same point on the Earth's surface"
+            ]
+          ],
+          "notes": "'Stationary' on its own earns nothing.",
+          "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "2(a)(i)"
+            }
+          ]
+        },
+        {
           "id": "geostationary-orbit",
           "term": "Geostationary orbit",
           "prompt": "State the features of the orbit of a geostationary satellite.",
@@ -2834,6 +2967,11 @@
           ],
           "notes": "Asked as 'state three features' or 'two other features'. Others accepted: one particular orbital radius, circular orbit.",
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "2(a)(ii)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2019",
@@ -2876,6 +3014,16 @@
             ]
           ],
           "sources": [
+            {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "1(b)(i)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "1(d)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2024",
@@ -2962,16 +3110,37 @@
           "id": "thermal-equilibrium",
           "term": "Thermal equilibrium",
           "prompt": "State what is meant by two objects being in thermal equilibrium.",
-          "answer": "Two objects are in thermal equilibrium when there is no net transfer of thermal energy between them.",
+          "answer": "Two objects are in thermal equilibrium when they are at the same temperature and there is no net transfer of thermal energy between them.",
           "marks": [
             [
-              "no net transfer of thermal energy"
+              "at the same temperature"
+            ],
+            [
+              "no net transfer of thermal energy between them"
             ]
           ],
-          "alt": [
-            "the bodies are at the same temperature"
-          ],
+          "notes": "Usually 2 marks, one for each point; s24/42 2(a) gave 1 mark for no net transfer of thermal energy. Say 'same' temperature, not 'constant' (s26/44).",
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "3(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2025",
+              "question": "3(a)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "2(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "February/March 2025",
+              "question": "3(a)(i)"
+            },
             {
               "paper": "9702/42",
               "session": "May/June 2016",
@@ -3002,11 +3171,18 @@
               "per unit change in temperature"
             ]
           ],
-          "alt": [
-            "thermal energy per unit mass to cause a temperature change",
-            "thermal energy per unit change in temperature"
-          ],
+          "notes": "Per unit mass and per unit change in temperature are separate marks. Say 'thermal energy': 'energy' alone loses a mark (s26/42).",
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "May/June 2026",
+              "question": "3(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "May/June 2025",
+              "question": "3(a)"
+            },
             {
               "paper": "9702/41",
               "session": "October/November 2021",
@@ -3049,6 +3225,11 @@
           ],
           "sources": [
             {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "3(a)"
+            },
+            {
               "paper": "9702/42",
               "session": "October/November 2017",
               "question": "2(a)"
@@ -3083,8 +3264,12 @@
               "change a substance between solid and liquid at constant temperature"
             ]
           ],
-          "notes": "Only one mark scheme found.",
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "3(a)"
+            },
             {
               "paper": "9702/42",
               "session": "October/November 2018",
@@ -3160,6 +3345,16 @@
           "notes": "Must say thermodynamic (kelvin) temperature.",
           "sources": [
             {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "2(a)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "3(a)"
+            },
+            {
               "paper": "9702/42",
               "session": "February/March 2023",
               "question": "2(a)"
@@ -3201,10 +3396,12 @@
               "number of particles per unit amount of substance"
             ]
           ],
-          "alt": [
-            "the number of atoms in 12 g of carbon-12"
-          ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "5(a)"
+            },
             {
               "paper": "9702/41",
               "session": "October/November 2024",
@@ -3226,17 +3423,22 @@
           "id": "mole",
           "term": "Mole",
           "prompt": "State what is meant by a mole.",
-          "answer": "A mole is the amount of substance that contains the same number of particles as there are atoms in 12 g of carbon-12.",
+          "answer": "A mole is the amount of substance that contains a number of particles equal to the Avogadro constant.",
           "marks": [
             [
               "amount of substance"
             ],
             [
-              "same number of particles as there are atoms in 12 g of carbon-12"
+              "number of particles equal to the Avogadro constant"
             ]
           ],
-          "notes": "Only one mark scheme found.",
+          "notes": "Current syllabus wording. The 2016 mark scheme used 'the same number of particles as there are atoms in 12 g of carbon-12'.",
           "sources": [
+            {
+              "paper": "9702 syllabus",
+              "session": "2025-2027",
+              "section": "Topic 15"
+            },
             {
               "paper": "9702/42",
               "session": "May/June 2016",
@@ -3355,8 +3557,23 @@
               "random motion"
             ]
           ],
-          "notes": "Must have both potential and kinetic energy and refer to random motion.",
+          "notes": "Must have both potential and kinetic energy and refer to random motion. Say 'molecules' or 'particles', not 'system' or 'gas', for what is moving (s26/41).",
           "sources": [
+            {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "3(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "4(a)(i)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "May/June 2024",
+              "question": "3(a)"
+            },
             {
               "paper": "9702/42",
               "session": "October/November 2016",
@@ -3381,6 +3598,27 @@
               "paper": "9702/42",
               "session": "October/November 2023",
               "question": "3(a)"
+            }
+          ]
+        },
+        {
+          "id": "internal-energy-of-an-ideal-gas",
+          "term": "Internal energy of an ideal gas",
+          "prompt": "By referring to both kinetic energy and potential energy, explain what is meant by the internal energy of an ideal gas.",
+          "answer": "The internal energy of an ideal gas is the total kinetic energy associated with the random motion of its molecules, because the potential energy of the molecules is zero.",
+          "marks": [
+            [
+              "total kinetic energy associated with the random motion of its molecules"
+            ],
+            [
+              "potential energy of the molecules is zero"
+            ]
+          ],
+          "sources": [
+            {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "3(a)"
             },
             {
               "paper": "9702/42",
@@ -3403,8 +3641,18 @@
               "energy transferred to the system by heating"
             ]
           ],
-          "notes": "Only one mark scheme found. Symbols to identify: U increase in internal energy, q heating, W work done on system.",
+          "notes": "Symbols to identify: U increase in internal energy, q heating, W work done on system.",
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "4(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2025",
+              "question": "4(a)"
+            },
             {
               "paper": "9702/42",
               "session": "May/June 2023",
@@ -3484,6 +3732,21 @@
           ],
           "sources": [
             {
+              "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "6(a)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "4(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "May/June 2025",
+              "question": "5(a)"
+            },
+            {
               "paper": "9702/41",
               "session": "May/June 2016",
               "question": "3(a)"
@@ -3512,6 +3775,25 @@
               "paper": "9702/41",
               "session": "October/November 2024",
               "question": "4(a)"
+            }
+          ]
+        },
+        {
+          "id": "oscillation-amplitude",
+          "term": "Amplitude of an oscillation",
+          "prompt": "State what is meant by the amplitude of the oscillations.",
+          "answer": "The amplitude of an oscillation is the maximum displacement from the equilibrium position.",
+          "marks": [
+            [
+              "maximum displacement from the equilibrium position"
+            ]
+          ],
+          "notes": "'Mean position' is accepted; 'rest position' is not (s26/42).",
+          "sources": [
+            {
+              "paper": "9702/42",
+              "session": "May/June 2026",
+              "question": "5(a)(ii)"
             }
           ]
         },
@@ -3586,6 +3868,16 @@
           "sources": [
             {
               "paper": "9702/42",
+              "session": "October/November 2025",
+              "question": "5(b)(i)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "7(a)(i)"
+            },
+            {
+              "paper": "9702/42",
               "session": "October/November 2019",
               "question": "4(a)(i)"
             },
@@ -3610,6 +3902,11 @@
             ]
           ],
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "5(b)(i)"
+            },
             {
               "paper": "9702/42",
               "session": "May/June 2022",
@@ -3672,11 +3969,29 @@
           "answer": "Electric field strength is the force per unit positive charge.",
           "marks": [
             [
-              "force per unit positive charge"
+              "force per unit"
+            ],
+            [
+              "positive charge"
             ]
           ],
-          "notes": "Also asked as 'Define electric field.' (s23/41 1(a)(ii), s24/41 5(a)) with the same answer.",
+          "notes": "Also asked as 'Define electric field.' (s23/41 1(a)(ii), s24/41 5(a)) with the same answer. s24/41 gave 'positive' its own mark.",
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "2(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2025",
+              "question": "6(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2024",
+              "question": "5(a)"
+            },
             {
               "paper": "9702/22",
               "session": "February/March 2019",
@@ -3717,15 +4032,30 @@
         {
           "id": "electric-field-line",
           "term": "Electric field line",
-          "prompt": "State what is meant by a field line (line of force) in an electric field.",
-          "answer": "A field line in an electric field is the path or direction in which a free positive charge will move.",
+          "prompt": "State what is represented by an electric field line.",
+          "answer": "An electric field line shows the direction of the force on a positive charge.",
           "marks": [
             [
-              "path or direction in which a free positive charge will move"
+              "direction of the force"
+            ],
+            [
+              "on a positive charge"
             ]
           ],
-          "notes": "Only one mark scheme found.",
+          "alt": [
+            "path or direction in which a free positive charge will move (s19/22 6(a))"
+          ],
           "sources": [
+            {
+              "paper": "9702/41",
+              "session": "October/November 2022",
+              "question": "4(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "February/March 2022",
+              "question": "4(a)"
+            },
             {
               "paper": "9702/22",
               "session": "May/June 2019",
@@ -3751,6 +4081,26 @@
           ],
           "notes": "Must say positive charge and from infinity.",
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "May/June 2026",
+              "question": "6(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2025",
+              "question": "5(a)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "5(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2022",
+              "question": "5(a)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2018",
@@ -3796,8 +4146,23 @@
               "inversely proportional to the square of their separation"
             ]
           ],
-          "notes": "Must refer to point charges.",
+          "notes": "Must refer to point charges. 'Radius' is not accepted for separation (s26/44).",
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "1(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "2(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2023",
+              "question": "5(a)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2023",
@@ -3927,8 +4292,13 @@
           "alt": [
             "charge / potential difference"
           ],
-          "notes": "Worth 3 marks in s18/41 7(a): charge / potential difference, charge on one plate, p.d. between the plates. Often 2 marks, with the last two points together.",
+          "notes": "Worth 3 marks in s18/41 7(a): charge / potential difference, charge on one plate, p.d. between the plates. Often 2 marks, with the last two points together. Say potential difference: 'voltage' alone loses the second mark (s26/41).",
           "sources": [
+            {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "5(a)"
+            },
             {
               "paper": "9702/41",
               "session": "May/June 2018",
@@ -4105,6 +4475,16 @@
           "notes": "Three points: force per unit length, force per unit current, current perpendicular to the field. Any two scores 1 mark.",
           "sources": [
             {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "6(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "7(a)"
+            },
+            {
               "paper": "9702/42",
               "session": "May/June 2021",
               "question": "8(a)"
@@ -4242,6 +4622,16 @@
           "notes": "Must say rate of change of flux linkage.",
           "sources": [
             {
+              "paper": "9702/41",
+              "session": "October/November 2025",
+              "question": "7(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "February/March 2025",
+              "question": "7(a)"
+            },
+            {
               "paper": "9702/42",
               "session": "February/March 2018",
               "question": "10(a)(ii)"
@@ -4287,6 +4677,16 @@
             ]
           ],
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "7(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2024",
+              "question": "1(b)(i)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2022",
@@ -4387,6 +4787,27 @@
       "level": "A2",
       "items": [
         {
+          "id": "alternating-current",
+          "term": "Alternating current",
+          "prompt": "State what is meant by an alternating current.",
+          "answer": "An alternating current is a current for which the direction regularly reverses.",
+          "marks": [
+            [
+              "direction regularly reverses"
+            ]
+          ],
+          "alt": [
+            "direction changes periodically / repeatedly / continuously"
+          ],
+          "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "7(a)"
+            }
+          ]
+        },
+        {
           "id": "rms-value",
           "term": "Root-mean-square (r.m.s.) value",
           "prompt": "By reference to heating effect, explain what is meant by the root-mean-square (r.m.s.) value of an alternating current.",
@@ -4400,10 +4821,15 @@
             ]
           ],
           "alt": [
+            "the constant / direct current (in a resistor) that causes the same mean power dissipation as the alternating current (m26/42 7(a))",
             "for an alternating voltage: the constant voltage that dissipates the same power as the mean power of the alternating voltage (w21/41 9(a))"
           ],
-          "notes": "Only one mark scheme found for the current wording.",
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "7(a)"
+            },
             {
               "paper": "9702/42",
               "session": "May/June 2021",
@@ -4442,6 +4868,16 @@
           ],
           "sources": [
             {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "6(a)(i)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "6(a)(i)"
+            },
+            {
               "paper": "9702/41",
               "session": "May/June 2022",
               "question": "5(a)(i)"
@@ -4450,6 +4886,28 @@
               "paper": "9702/41",
               "session": "October/November 2024",
               "question": "6(a)(i)"
+            }
+          ]
+        },
+        {
+          "id": "half-wave-rectification",
+          "term": "Half-wave rectification",
+          "prompt": "State what is meant by half-wave rectification of an alternating current.",
+          "answer": "Half-wave rectification allows the current in one direction and blocks the current in the other direction.",
+          "marks": [
+            [
+              "allows the current in one direction"
+            ],
+            [
+              "blocks the current in the other direction"
+            ]
+          ],
+          "notes": "'Converts a.c. into d.c.' is accepted for the first mark only.",
+          "sources": [
+            {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "7(a)(i)"
             }
           ]
         }
@@ -4476,7 +4934,23 @@
           "alt": [
             "discrete amount of energy of electromagnetic radiation"
           ],
+          "notes": "Photons are the radiation: say 'of', not 'in' or 'from', electromagnetic radiation (s26/41).",
           "sources": [
+            {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "8(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2025",
+              "question": "8(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "February/March 2025",
+              "question": "8(a)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2017",
@@ -4537,6 +5011,16 @@
           ],
           "sources": [
             {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "9(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "May/June 2025",
+              "question": "9(a)"
+            },
+            {
               "paper": "9702/41",
               "session": "October/November 2016",
               "question": "10(a)"
@@ -4552,18 +5036,20 @@
           "id": "work-function-energy",
           "term": "Work function energy",
           "prompt": "State what is meant by work function energy.",
-          "answer": "Work function energy is the minimum energy required to remove an electron from the surface of a metal.",
+          "answer": "Work function energy is the minimum photon energy required to remove an electron from the surface of a metal.",
           "marks": [
             [
-              "energy required to remove an electron"
+              "photon energy"
             ],
             [
-              "from the surface"
+              "minimum",
+              "remove an electron from the surface"
             ]
           ],
           "alt": [
             "energy to remove an electron with zero kinetic energy"
           ],
+          "notes": "w22/41 8(a) gave a separate mark for photon energy.",
           "sources": [
             {
               "paper": "9702/42",
@@ -4603,6 +5089,11 @@
           "notes": "Must say electromagnetic radiation or photon, not just light.",
           "sources": [
             {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "8(a)(ii)"
+            },
+            {
               "paper": "9702/42",
               "session": "February/March 2016",
               "question": "11(a)"
@@ -4616,6 +5107,25 @@
               "paper": "9702/41",
               "session": "May/June 2013",
               "question": "7(a)(i)"
+            }
+          ]
+        },
+        {
+          "id": "threshold-wavelength",
+          "term": "Threshold wavelength",
+          "prompt": "Explain the term threshold wavelength.",
+          "answer": "The threshold wavelength is the maximum wavelength of electromagnetic radiation that causes electrons to be emitted from the surface of a metal.",
+          "marks": [
+            [
+              "maximum wavelength of electromagnetic radiation that causes electrons to be emitted"
+            ]
+          ],
+          "notes": "Maximum for wavelength, minimum for frequency.",
+          "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2024",
+              "question": "7(c)(i)"
             }
           ]
         },
@@ -4634,6 +5144,16 @@
           ],
           "sources": [
             {
+              "paper": "9702/42",
+              "session": "May/June 2026",
+              "question": "9(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "8(a)"
+            },
+            {
               "paper": "9702/41",
               "session": "May/June 2023",
               "question": "7(a)"
@@ -4642,6 +5162,27 @@
               "paper": "9702/42",
               "session": "May/June 2017",
               "question": "11(b)(i)"
+            }
+          ]
+        },
+        {
+          "id": "wave-particle-duality",
+          "term": "Wave-particle duality",
+          "prompt": "Describe what is meant by wave-particle duality.",
+          "answer": "Wave-particle duality means that an electromagnetic wave can behave like a particle and a moving particle can behave like a wave.",
+          "marks": [
+            [
+              "electromagnetic wave can behave like a particle"
+            ],
+            [
+              "moving particle can behave like a wave"
+            ]
+          ],
+          "sources": [
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "9(a)(i)"
             }
           ]
         },
@@ -4794,6 +5335,16 @@
           ],
           "sources": [
             {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "9(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2025",
+              "question": "9(a)"
+            },
+            {
               "paper": "9702/42",
               "session": "May/June 2023",
               "question": "9(a)"
@@ -4822,6 +5373,11 @@
             "energy released when nucleons come together from infinity to form a nucleus"
           ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "May/June 2026",
+              "question": "10(a)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2017",
@@ -4869,6 +5425,11 @@
           ],
           "sources": [
             {
+              "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "9(a)"
+            },
+            {
               "paper": "9702/41",
               "session": "May/June 2018",
               "question": "13(a)"
@@ -4901,9 +5462,20 @@
             ]
           ],
           "alt": [
+            "cannot predict which nucleus will decay next",
             "there is a constant probability of decay of a nucleus"
           ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2025",
+              "question": "9(a)(i)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2024",
+              "question": "10(a)(i)"
+            },
             {
               "paper": "9702/41",
               "session": "May/June 2020",
@@ -4937,6 +5509,21 @@
             ]
           ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "May/June 2025",
+              "question": "10(a)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "February/March 2025",
+              "question": "9(a)(ii)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "October/November 2024",
+              "question": "10(a)(ii)"
+            },
             {
               "paper": "9702/41",
               "session": "May/June 2020",
@@ -4999,6 +5586,29 @@
           ]
         },
         {
+          "id": "activity",
+          "term": "Activity",
+          "prompt": "Define activity of a radioactive sample.",
+          "answer": "Activity is the number of nuclear disintegrations per unit time.",
+          "marks": [
+            [
+              "number of nuclear disintegrations per unit time"
+            ]
+          ],
+          "sources": [
+            {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "8(c)(i)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "9(a)"
+            }
+          ]
+        },
+        {
           "id": "half-life",
           "term": "Half-life",
           "prompt": "Define half-life.",
@@ -5012,6 +5622,11 @@
             "time for the number of atoms/nuclei to be reduced to one half"
           ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2025",
+              "question": "9(b)"
+            },
             {
               "paper": "9702/41",
               "session": "May/June 2023",
@@ -5118,6 +5733,26 @@
           "sources": [
             {
               "paper": "9702/42",
+              "session": "February/March 2026",
+              "question": "10(a)(ii)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2025",
+              "question": "10(a)"
+            },
+            {
+              "paper": "9702/44",
+              "session": "May/June 2025",
+              "question": "10(b)(i)"
+            },
+            {
+              "paper": "9702/42",
+              "session": "May/June 2024",
+              "question": "10(b)(i)"
+            },
+            {
+              "paper": "9702/42",
               "session": "February/March 2018",
               "question": "5(b)(i)"
             },
@@ -5186,9 +5821,17 @@
             [
               "substance containing radioactive nuclei",
               "introduced into the body"
+            ],
+            [
+              "absorbed by the tissue being studied"
             ]
           ],
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "8(a)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2022",
@@ -5254,6 +5897,11 @@
             ]
           ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "October/November 2025",
+              "question": "10(a)"
+            },
             {
               "paper": "9702/41",
               "session": "May/June 2018",
@@ -5501,10 +6149,18 @@
           "answer": "The luminosity of a star is the total power of radiation emitted by the star.",
           "marks": [
             [
-              "total power of radiation emitted"
+              "total power"
+            ],
+            [
+              "of radiation emitted by the star"
             ]
           ],
           "sources": [
+            {
+              "paper": "9702/42",
+              "session": "February/March 2025",
+              "question": "10(a)(i)"
+            },
             {
               "paper": "9702/42",
               "session": "February/March 2022",
@@ -5534,6 +6190,11 @@
           ],
           "sources": [
             {
+              "paper": "9702/44",
+              "session": "May/June 2026",
+              "question": "10(a)(i)"
+            },
+            {
               "paper": "9702/42",
               "session": "February/March 2023",
               "question": "10(b)"
@@ -5559,8 +6220,12 @@
               "movement of the star away from the observer"
             ]
           ],
-          "notes": "Only one mark scheme found.",
           "sources": [
+            {
+              "paper": "9702/44",
+              "session": "October/November 2025",
+              "question": "10(a)"
+            },
             {
               "paper": "9702/41",
               "session": "May/June 2022",
@@ -5585,6 +6250,11 @@
           "notes": "Identify the symbols: speed is the recession speed of the galaxy and distance is the distance of the galaxy from the observer.",
           "sources": [
             {
+              "paper": "9702/41",
+              "session": "May/June 2025",
+              "question": "10(a)"
+            },
+            {
               "paper": "9702/42",
               "session": "May/June 2022",
               "question": "9(a)(i)"
@@ -5600,13 +6270,32 @@
           "id": "wiens-displacement-law",
           "term": "Wien's displacement law",
           "prompt": "State Wien's displacement law.",
-          "answer": "The wavelength of maximum intensity is inversely proportional to the thermodynamic temperature.",
+          "answer": "The wavelength at which the maximum emission rate occurs is inversely proportional to the thermodynamic temperature of the surface of the star.",
           "marks": [
             [
-              "wavelength of maximum intensity is inversely proportional to the thermodynamic temperature"
+              "inversely proportional to"
+            ],
+            [
+              "wavelength at which the maximum emission rate occurs",
+              "thermodynamic temperature of the surface"
             ]
           ],
+          "alt": [
+            "wavelength of maximum intensity is inversely proportional to (thermodynamic) temperature (1 mark, s22/41)",
+            "product of wavelength and temperature is a constant (for the first mark, s26/41)"
+          ],
+          "notes": "2 marks since w23/42: identify both the wavelength and the surface temperature. 'Maximum wavelength' is not accepted (s26/41).",
           "sources": [
+            {
+              "paper": "9702/41",
+              "session": "May/June 2026",
+              "question": "10(a)"
+            },
+            {
+              "paper": "9702/41",
+              "session": "October/November 2025",
+              "question": "9(a)"
+            },
             {
               "paper": "9702/41",
               "session": "May/June 2022",
