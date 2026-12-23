@@ -23,11 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate packs and offline cache list
+      - name: Validate packs, offline cache list and cache version
         run: node tools/validate.mjs
-      - name: Stamp the service worker cache version
-        # A new cache name per commit makes every deploy reach installed copies.
-        run: sed -i "s/^const VERSION = .*/const VERSION = '${GITHUB_SHA::10}';/" sw.js
       - name: Assemble site
         run: |
           mkdir _site

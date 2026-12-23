@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Checks every pack in packs/index.json against CONTRIBUTING.md, and that sw.js precaches
-// every shipped app file. Exits non-zero on problems.
+// every shipped app file under an up-to-date version. Exits non-zero on problems.
+// `--stamp` writes the version sw.js should have.
 
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveMarks } from '../js/packs.js';
@@ -69,7 +71,7 @@ for (const entry of index.packs) {
 }
 
 // Service worker shell list must cover every app file.
-const sw = readFileSync(join(root, 'sw.js'), 'utf8');
+const sw = readFileSync(join(root, 'sw.js'), 'utf8').replace(/\r\n/g, '\n');
 const listed = new Set([...sw.matchAll(/^\s*'([^']+)',?$/gm)].map(m => m[1]));
 const walk = dir => readdirSync(dir).flatMap(n => {
   const p = join(dir, n);
@@ -78,6 +80,32 @@ const walk = dir => readdirSync(dir).flatMap(n => {
 const shipped = ['index.html', 'manifest.webmanifest', ...['css', 'js', 'fonts', 'icons'].flatMap(d => walk(join(root, d)))];
 for (const f of shipped) if (!listed.has(f)) err(`sw.js: SHELL does not list ${f}`);
 for (const f of listed) if (f !== './' && !existsSync(join(root, f))) err(`sw.js: SHELL lists missing file ${f}`);
+
+// The cache version is a hash of everything the service worker saves, and of sw.js itself, so
+// installed copies update exactly when something they use has changed.
+const VERSION_LINE = /^const VERSION = '([^']*)';$/m;
+const isText = f => /\.(js|json|css|html|svg|webmanifest)$/.test(f);
+function cacheVersion() {
+  const hash = createHash('sha256');
+  const add = (name, body) => hash.update(`${name}\0${body.length}\0`).update(body);
+  // Line endings differ between checkouts, so they don't count.
+  const text = s => Buffer.from(s.replace(/\r\n/g, '\n'));
+  add('sw.js', text(sw.replace(VERSION_LINE, '')));
+  const files = [...shipped, 'packs/index.json', ...index.packs.map(p => `packs/${p.file}`)];
+  for (const f of files.filter(f => existsSync(join(root, f))).sort()) {
+    const body = readFileSync(join(root, f));
+    add(f, isText(f) ? text(body.toString('utf8')) : body);
+  }
+  return hash.digest('hex').slice(0, 10);
+}
+const version = cacheVersion();
+if (!VERSION_LINE.test(sw)) err("sw.js: needs a line like const VERSION = '...';");
+else if (VERSION_LINE.exec(sw)[1] !== version) {
+  if (process.argv.includes('--stamp')) {
+    writeFileSync(join(root, 'sw.js'), sw.replace(VERSION_LINE, `const VERSION = '${version}';`));
+    console.log(`sw.js: version set to ${version}`);
+  } else err('sw.js: VERSION is out of date, so installed copies would miss this change. Run: node tools/validate.mjs --stamp');
+}
 
 for (const w of warnings) console.warn(`warning: ${w}`);
 for (const e of errors) console.error(`error: ${e}`);

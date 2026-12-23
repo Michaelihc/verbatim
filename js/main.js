@@ -1,5 +1,5 @@
 import { state, save, onChange, itemState, dayKey, pushHistory, exportState, importState, resetState, DEFAULT_SETTINGS } from './store.js';
-import { loadPacks, findItem } from './packs.js';
+import { loadPacks, findItem, askedIn, byMostAsked, canRankAsked, RECENT_FROM } from './packs.js';
 import { Typer, chooseMask } from './engine.js';
 import {
   levelFromXp, titleFor, STAGES, TOP, PROGRESS, MODES, LEVELS, RATINGS, maskRatio, stageOf, isDue, applyResult,
@@ -45,6 +45,7 @@ const ICON = {
   sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   shuffle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.3 3.8-3M14 10c1-1.7 2.2-3 3.8-3H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ranked: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
   replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
   grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
@@ -102,6 +103,9 @@ const hueOf = (pack, unit) => (pack.units.indexOf(unit) * 47 + (pack.kind === 'e
 
 const playHref = (pack, unit, mode, item, type) =>
   `#/play?pack=${enc(pack.id)}&unit=${enc(unit === '*' ? '*' : unit.id)}&mode=${mode}${item ? `&item=${enc(item.id)}` : ''}${type ? `&type=${type}` : ''}`;
+
+// A whole pack (or one level of it), most asked in exams first.
+const askedHref = (pack, level) => `${playHref(pack, '*', 'train')}&by=asked${level ? `&level=${level}` : ''}`;
 
 // Items are definitions unless marked as explain questions; a chapter shows them in two groups.
 const isExplain = it => it.type === 'explain';
@@ -304,6 +308,7 @@ function viewHome() {
             <button type="button" role="radio" data-view="list" aria-checked="${view === 'list'}" title="List">${ICON.list}<span class="sr">List</span></button>
             <button type="button" role="radio" data-view="grid" aria-checked="${view === 'grid'}" title="Grid">${ICON.grid}<span class="sr">Grid</span></button>
           </div>
+          ${canRankAsked(pack) ? `<a class="btn small train" id="most-asked" href="${askedHref(pack, level === 'all' ? null : level)}" title="Train the answers that come up in the most exam papers first">${ICON.ranked} Most asked</a>` : ''}
           <a class="btn small train" href="${playHref(pack, '*', 'train')}${level !== 'all' ? `&level=${level}` : ''}">${ICON.shuffle} Start random</a>
         </div>
         <p class="bar-key"><span class="key-item"><span class="key prac"></span>Practice<span class="key-more">: one lap fills it, and it fades each day you skip the chapter</span></span><span class="key-item"><span class="key mast"></span>${PROGRESS.name}<span class="key-more">: rises as answers move from ${esc(STAGES[1])} to ${esc(STAGES[TOP])}</span></span></p>
@@ -514,9 +519,15 @@ function buildSession(q) {
   if (!pack) return null;
   if (q.get('unit') === '*') {
     const level = ['AS', 'A2'].includes(q.get('level')) ? q.get('level') : null;
+    const items = pack.units.filter(unit => !level || levelOf(unit) === level).flatMap(unit => unit.items.map(item => ({ pack, unit, item })));
+    if (q.get('by') === 'asked') {
+      return {
+        title: `Most asked ${level ? `${level} ` : ''}${kindOf(pack).noun}`, sub: pack.title, pack, unitId: '*', asked: true, level,
+        items: items.filter(e => askedIn(e.item).papers).sort((a, b) => byMostAsked(a.item, b.item)),
+      };
+    }
     return {
-      title: `Random ${level ? `${level} ` : ''}${kindOf(pack).noun}`, sub: pack.title, pack, unitId: '*', shuffle: true,
-      items: pack.units.filter(unit => !level || levelOf(unit) === level).flatMap(unit => unit.items.map(item => ({ pack, unit, item }))),
+      title: `Random ${level ? `${level} ` : ''}${kindOf(pack).noun}`, sub: pack.title, pack, unitId: '*', shuffle: true, items,
     };
   }
   let unit = pack.units.find(u => u.id === q.get('unit'));
@@ -526,6 +537,11 @@ function buildSession(q) {
   const items = unit.items.filter(it => !type || (type === 'explain') === isExplain(it));
   const sub = type === 'explain' ? `${pack.title}, explain questions` : type ? `${pack.title}, ${kindOf(pack).noun} only` : pack.title;
   return { title: unit.title, sub, pack, unit, unitId: unit.id, items: items.map(item => ({ pack, unit, item })) };
+}
+
+function askedTag(item) {
+  const { papers, recent } = askedIn(item);
+  return `<span class="tag asked" title="Exam papers cited for this answer: ${papers}, ${recent} of them since ${RECENT_FROM}">${recent ? `${plural(recent, 'paper')} since ${RECENT_FROM}` : `${plural(papers, 'paper')} before ${RECENT_FROM}`}</span>`;
 }
 
 const keyOf = e => `${e.pack.id}/${e.item.id}`;
@@ -550,8 +566,14 @@ function viewPlay(q) {
     net: 0, activeMs: 0, trouble: [],
   };
   // Lap 1 goes in syllabus order (from the chosen answer), so every answer comes round once.
+  // Most asked goes by exam frequency, with answers already typed today at the end, so
+  // starting again carries on down the list.
   {
-    let order = S.shuffle ? shuffled(S.items) : [...S.items];
+    const today = dayKey();
+    const typedToday = e => { const last = itemState(e.pack.id, e.item.id)?.last; return !!last && dayKey(last) === today; };
+    let order = S.shuffle ? shuffled(S.items)
+      : S.asked ? [...S.items.filter(e => !typedToday(e)), ...S.items.filter(typedToday)]
+      : [...S.items];
     const start = order.findIndex(e => e.item.id === q.get('item'));
     if (start > 0) order = [...order.slice(start), ...order.slice(0, start)];
     S.order = order;
@@ -599,7 +621,7 @@ function viewPlay(q) {
     }
   }
   const remember = () => {
-    if (S.pack) { state.lastPlay = { pack: S.pack.id, unit: S.unitId, mode: S.mode }; save(); }
+    if (S.pack) { state.lastPlay = { pack: S.pack.id, unit: S.unitId, mode: S.mode, ...(S.asked ? { by: 'asked', level: S.level } : {}) }; save(); }
   };
   remember();
   const exit = '#/';
@@ -825,7 +847,8 @@ function viewPlay(q) {
         <div class="tags">
           <span class="tag">${esc(isExplain(item) ? 'Explain' : kindOf(pack).one)}</span>
           <span class="tag stage-tag s${stageNo}">${esc(STAGES[stageNo])}</span>
-          ${S.review || S.shuffle ? `<span class="tag">${esc(entry.unit.title)}</span>` : ''}
+          ${S.review || S.shuffle || S.asked ? `<span class="tag">${esc(entry.unit.title)}</span>` : ''}
+          ${S.asked ? askedTag(item) : ''}
           ${item.given ? '<span class="tag given" title="Printed on the 9702 data and formulae list">On the formulae sheet</span>' : ''}
         </div>
         <h2 class="card-term">${esc(item.term)}</h2>
@@ -1003,7 +1026,7 @@ function viewPlay(q) {
         ${hasEnoughData() ? `<a class="btn" href="#/drill">${ICON.bolt} Drill weak spots</a>` : ''}
         <a class="btn ghost" href="${exit}">Done</a>
       </div>
-      ${!S.review ? `<p class="muted small">${S.mode === 'train' ? `Next lap starts with the ones you slipped on${hasEnoughData() ? ', then the answers with the most of your weak letter pairs' : ''}.` : 'Weakest answers come first next lap.'}</p>` : ''}`;
+      ${!S.review ? `<p class="muted small">${S.asked ? 'Next lap starts with the ones you slipped on, then the most asked.' : S.mode === 'train' ? `Next lap starts with the ones you slipped on${hasEnoughData() ? ', then the answers with the most of your weak letter pairs' : ''}.` : 'Weakest answers come first next lap.'}</p>` : ''}`;
     stage.replaceChildren(card);
     paintLap();
     confetti({ y: innerHeight * 0.35, count: clean === n ? 160 : 70, spread: 1.8 });
@@ -1016,12 +1039,12 @@ function viewPlay(q) {
   }
 
   function newLap() {
-    // Answers that weren't clean come first, then the rest in a fresh order.
+    // Answers that weren't clean come first, then the rest in a fresh order (or most asked first).
     const prevLast = S.order[S.order.length - 1];
     const weak = S.order.filter(e => (RATINGS[S.lapResults.get(keyOf(e))]?.rank ?? 0) < 3);
     const rest = S.order.filter(e => !weak.includes(e));
     // Then answers heavy in your weak letter pairs and words, loosely, so laps still vary.
-    const restOrder = hasEnoughData()
+    const restOrder = S.asked ? S.items.filter(e => rest.includes(e)) : hasEnoughData()
       ? rest.map(e => ({ e, s: textCost(e.item.answer) * (0.6 + Math.random() * 0.8) })).sort((a, b) => b.s - a.s).map(x => x.e)
       : shuffled(rest);
     let order = [...weak, ...restOrder];
@@ -1331,6 +1354,9 @@ function continueInfo() {
   const last = state.lastPlay;
   const lastPack = last && packs.find(p => p.id === last.pack);
   const lastUnit = lastPack && (last.unit === '*' ? '*' : lastPack.units.find(u => u.id === last.unit));
+  if (lastUnit === '*' && last.by === 'asked') {
+    return { href: askedHref(lastPack, last.level), title: `Most asked ${last.level ? `${last.level} ` : ''}${kindOf(lastPack).noun}`, sub: `Train, ${lastPack.title}` };
+  }
   return lastUnit ? {
     href: playHref(lastPack, lastUnit, last.mode === 'practice' && PRACTICE_ENABLED ? 'practice' : 'train'),
     title: lastUnit === '*' ? `All ${kindOf(lastPack).noun}` : lastUnit.title,

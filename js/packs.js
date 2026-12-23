@@ -77,6 +77,24 @@ export function resolveMarks(answer, marks, kind = 'definition') {
   return { points, problems };
 }
 
+// Papers from this year on count first in Most asked; older ones break ties.
+export const RECENT_FROM = 2022;
+
+/** How many exam papers an answer cites, and how many of those are recent. Syllabus citations don't count. */
+export function askedIn(item) {
+  const years = (item.sources || []).filter(s => /^\d{4}\/\d/.test(s.paper)).map(s => Number(/\d{4}/.exec(s.session)?.[0]) || 0);
+  return { papers: years.length, recent: years.filter(y => y >= RECENT_FROM).length };
+}
+
+/** Most asked first: by recent papers, then by all papers. */
+export function byMostAsked(a, b) {
+  const x = askedIn(a), y = askedIn(b);
+  return y.recent - x.recent || y.papers - x.papers;
+}
+
+/** Ranking only means something when some answers have come up repeatedly. */
+export const canRankAsked = pack => pack.units.some(u => u.items.some(it => askedIn(it).papers >= 3));
+
 // Make answers typable: straight quotes, ASCII arrows, no tabs or stray whitespace.
 function normalise(text, kind) {
   let t = text

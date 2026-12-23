@@ -1,10 +1,10 @@
-// Offline cache. The app shell is precached; packs are served cache-first and refreshed in the
-// background, so new content appears on the next visit without blocking this one.
-// `node tools/validate.mjs` checks that SHELL lists every shipped file. Bump VERSION on each release.
+// Offline cache. The app and its packs are saved together under one version, so a page never runs
+// old code on new packs. A new version waits until the learner accepts the update prompt.
+// VERSION is a hash of this file, SHELL and the packs. After changing any of them, run
+// `node tools/validate.mjs --stamp`; plain `node tools/validate.mjs` fails if it is out of date.
 
-const VERSION = 'v2';
-const SHELL_CACHE = `verbatim-shell-${VERSION}`;
-const DATA_CACHE = 'verbatim-packs';
+const VERSION = 'df556e1bdb';
+const CACHE = `verbatim-${VERSION}`;
 
 const SHELL = [
   './',
@@ -36,25 +36,20 @@ const SHELL = [
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const shell = await caches.open(SHELL_CACHE);
-    await shell.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })));
-    // Precache every pack too, so the whole app works offline after the first visit.
-    const data = await caches.open(DATA_CACHE);
-    try {
-      const res = await fetch('packs/index.json', { cache: 'reload' });
-      const index = await res.clone().json();
-      await data.put('packs/index.json', res);
-      await Promise.all(index.packs.map(p => data.add(new Request(`packs/${p.file}`, { cache: 'reload' }))));
-    } catch (err) {
-      console.warn('Pack precache failed; packs will be cached on first use.', err);
-    }
+    // All or nothing: if any file fails, this version isn't installed and the current one stays.
+    const res = await fetch('packs/index.json', { cache: 'reload' });
+    if (!res.ok) throw new Error(`Could not load the pack list (HTTP ${res.status}).`);
+    const index = await res.json();
+    const files = [...SHELL, 'packs/index.json', ...index.packs.map(p => `packs/${p.file}`)];
+    const cache = await caches.open(CACHE);
+    await cache.addAll(files.map(u => new Request(u, { cache: 'reload' })));
   })());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith('verbatim-shell-') && k !== SHELL_CACHE).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith('verbatim-') && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -69,29 +64,10 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (url.pathname.includes('/packs/')) {
-    event.respondWith(staleWhileRevalidate(req, event));
-    return;
-  }
   // The app shell answers navigations, except documents meant to be read as they are (agents.md).
   if (req.mode === 'navigate' && !/\.(md|txt|json)$/.test(url.pathname)) {
-    event.respondWith(caches.match('index.html', { cacheName: SHELL_CACHE }).then(r => r || fetch(req)));
+    event.respondWith(caches.match('index.html', { cacheName: CACHE }).then(r => r || fetch(req)));
     return;
   }
-  event.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req)));
+  event.respondWith(caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then(r => r || fetch(req)));
 });
-
-async function staleWhileRevalidate(req, event) {
-  const cache = await caches.open(DATA_CACHE);
-  const key = new URL(req.url).pathname.replace(/^.*\/packs\//, 'packs/');
-  const cached = await cache.match(key);
-  const network = fetch(req, { cache: 'no-cache' }).then(res => {
-    if (res.ok) cache.put(key, res.clone());
-    return res;
-  });
-  if (cached) {
-    event.waitUntil(network.catch(() => {}));
-    return cached;
-  }
-  return network;
-}

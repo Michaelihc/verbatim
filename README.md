@@ -23,6 +23,10 @@ syllabus topic and is tagged when it's printed on the data and formulae list.
 - **Jump straight in.** The home page is the chapter list: pick a subject, a pack and a chapter,
   then *Train*. Filter by AS or A2, switch between a list and a grid, start a random mix of the
   pack, or search for any term ("tesla", "flux", "stack") and start there.
+- **Most asked first.** *Most asked*, above the chapter list, trains a definitions pack (or just its
+  AS or A2 half) in order of how many exam papers since 2022 each answer cites, then older papers,
+  and shows the count on each card. Answers you have already typed that day go to the end, so
+  starting again carries on down the list. Packs without repeated exam citations don't show it.
 - **Two sections.** *Learn* is the chapter list, for typing answers until you know them.
   *Typing* gathers the skill tools (key course, weak spots drill, speed test and speed checks),
   each labelled by the goal it serves and showing where you stand, plus the typing settings.
@@ -92,8 +96,9 @@ syllabus topic and is tagged when it's printed on the data and formulae list.
   that aren't automatic yet, and every chapter's practice, fluency and exam frequency. Every chart
   has a table view.
 - **Levels, streaks, a daily goal and achievements.**
-- **Works offline.** A service worker caches the app and every pack on first visit. Packs refresh
-  in the background, and new app versions show a reload prompt.
+- **Works offline.** A service worker saves the app and every pack together on first visit. When
+  either changes, the new version downloads in full and a reload prompt appears; until you accept,
+  you keep the complete old version, never a mix. Your progress is stored separately and is kept.
 - **AI coach.** Tell Claude Code, Codex or another agent on your computer to "analyse my Verbatim
   typing data following https://michaelihc.github.io/verbatim/agents.md". The guide has the agent
   open `#/snapshot` in your browser, which saves your typing data (speed, accuracy, speed tests,
@@ -133,16 +138,17 @@ Packs are plain JSON files in [`packs/`](packs). Follow [CONTRIBUTING.md](CONTRI
 answers or a whole new subject, then run:
 
 ```sh
-node tools/validate.mjs
+node tools/validate.mjs --stamp
 ```
 
-The same check runs on every pull request.
+This checks the packs and updates the cache version in `sw.js`, a hash of the app and pack files that
+tells installed copies there is something new. Run it after any change to the app too. Every pull
+request is checked, and fails if the version is out of date.
 
 ## Deploy
 
 Pushing to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It validates
-the packs, stamps the service-worker cache version with the commit hash, and publishes to GitHub
-Pages. Stamping the version means every deploy reaches installed copies.
+the packs and the service-worker cache version, then publishes to GitHub Pages.
 
 ## Licence and sources
 
