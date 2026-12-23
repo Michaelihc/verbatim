@@ -80,4 +80,5 @@ For definitions, use the wording of the official Cambridge mark scheme (the acce
 such as "X is ..." to make a full sentence). Cite the paper, session and question. Do not commit
 the mark-scheme PDFs themselves.
 
-Run `node tools/validate.mjs` before opening a pull request.
+Run `node tools/validate.mjs --stamp` before opening a pull request, and commit the `sw.js` change it
+makes: that is how installed copies learn there is new content.
